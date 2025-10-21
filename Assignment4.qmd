@@ -1,0 +1,56 @@
+---
+title: 'Assignment 4'
+subtitle: "Data Science for Biomedical Informatics (BMIN503/EPID600)"
+format: 
+  html:
+    theme: lumen
+editor: visual
+embed-resources: true
+execute: 
+  warning: false
+---
+
+------------------------------------------------------------------------
+
+### Instructions
+
+-   Download the qmd version of this file
+-   Complete the questions below in RStudio using the qmd file as a template
+-   Replace the sample text after each question with your answers
+-   Save the qmd document as Assignment4\_*YOUR LAST NAME*.qmd
+-   Render the qmd file as an HTML
+-   Turn in completed Assignment4\_*YOUR LAST NAME*.html file in Canvas under Assignments -\> Assignment 4
+-   Your assignment **must** be in html format or it will not be graded
+-   Grades will be assigned according to point scheme below and computed as a percentage of total possible points
+-   Lateness policy: If an urgent and unforeseen circumstance comes up and you need an extension to turn in an assignment, please contact Blanca, Jakob, and Anastasia as soon as possible. Unless there is an arrangement in place, late assignments will be scored as follows:
+    -   25% of total score if 1 day late
+    -   50% of total score if 2 days late
+    -   75% of total score if 3 days late
+    -   Assignment will not be graded if 4 or more days late
+-   DUE DATE: 10/28/24
+
+### Final Project - Meeting Progress
+
+1.  What have you learned from the faculty/staff (name, title, division/department) you have met with to discuss your project? Explain how you have refined the question you are addressing and note any changes to the question based on your initial exploration of the dataset. *(3 points)*
+
+> Replace this text with a few short sentences providing an update of meetings that have taken place or dates when you plan to meet those you have not met with yet. Explain your research topic and dataset in 1-2 sentences, specifying whether anything has changed.
+
+### Visualization, Machine Learning and Model Evaluation
+
+2.  There is a simulated dataset [here](https://github.com/bcbg-bio/BMIN5030/blob/master/DataFiles/assignment4_data.txt) of 100 measures taken for 6000 subjects. Read in the data file, and using some of the R functions discussed in class (show your code below), answer the following questions by inserting code below each bullet to provide the answer directly. *(9 points)*
+    -   How many cases/controls are in the dataset?
+    -   Use logistic regression models to perform bivariate statistical tests to find out which variables are individually associated with *status* at a nominally significant level. That is, name and list the variables with p \< 0.05, along with their p-values. Among the significant ones with p \< 0.05, which would you prioritize for further study?
+    -   Create a plot to visualize how the values of the individual variable with lowest p-value differ between cases and controls.
+3.  Compare the predictive accuracy of 1) logistic regression and 2) random forest models of *status* as outcome while using all other variables simultaneously as predictors. Hint: you can modify the random forest and cross validation code from the practicum files used in class. Insert code below each bullet to provide answers. *(12 points)*
+    -   Create a multivariable logistic regression model with all predictors. How many variables are significant at p \< 0.05? Store the predicted values of the training data into a variable called lr_predicted. You may see warnings, and while you should note the messages, you can proceed with the analysis.
+    -   Create a random forest model with all predictors. What are the most important predictors according to gini importance scores (i.e. MeanDecreaseGini)? Store the predicted values of the training data into a variable called rf_predicted. Note: you can decrease the number of trees in the model to 250 or even fewer if your computer takes a long time with 1000, the number used in class.
+    -   Perform 10-fold cross validation for each model (i.e., logistic regression and random forest). Obtain AUC values and make an ROC plot that shows ROC curves corresponding to predictive accuracy using the training data and the 10-fold cross-validations (there will be four ROC curves in your plot). What model was better at predicting *status*? Comment on possible model overfitting.
+    -   How do the AUCs for the random forest compare to the internal out-of-bag error rate estimate reported by the randomForest function? Explain how the two measures were obtained. Note that this is a concept question based on previous outputs and no additional code is needed.
+4.  Rather than using all variables, create logistic regression and random forest predictive models using the "best" variables according to each method (i.e. select the variables with lowest p-values or top importance scores). Insert code below each bullet to provide answers. *(9 points)*
+    -   Compare the top-ranked variables according to 1) p-values from logistic regression tests provided in question 2, and 2) by gini score for random forest from question 4. Are the top variables consistent?
+    -   Create logistic regression and random forest models using the top variables. For each model, check the predictive accuracy using the training data as well as via 10-fold cross-validation. Report the corresponding AUC and create ROC plots as you did in question 4. How does the predictive accuracy of the models compare to those using the entire dataset obtained in question 4? Explain any differences in a few sentences.
+    -   Which models would be preferable, those you created in question 3 or 4?
+5.  Use hierarchical clustering with the independent variables (i.e. exclude the *status* variable) to find out whether you can arrive at the *status* label from the independent variables. Since you know there should be 2 categories, use this information in your analysis. Insert code below each bullet to provide answers. *(9 points)*
+    -   Create a dendrogram using `hclust` and use the original *status* variable to color the leaves.
+    -   Use a table to show how many cases/controls are properly classified.
+    -   In 1-2 sentences describe the relationship between the independent variables and *status* based on your results.
